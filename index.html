@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voces Anónimas — Comparte lo que sientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8445a;
+    --rose-light: #fce8eb;
+    --rose-dark: #c2304a;
+    --gold: #d4964a;
+    --gold-light: #fdf3e7;
+    --indigo: #4a5fa8;
+    --indigo-light: #eef0fb;
+    --sage: #5a8a6a;
+    --sage-light: #eaf3ec;
+    --lavender: #7a5fa8;
+    --lavender-light: #f0eefb;
+    --sky: #4a8fa8;
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+    --border: #e8e4de;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 12px 40px rgba(0,0,0,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1f3d 50%, #1a2a3d 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .logo-text p {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .stat-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 8px 16px;
+    cursor: default;
+  }
+
+  .stat-badge .num {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-badge .lbl {
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .btn-share {
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-share:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(232,68,90,0.35); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #1a1a2e 0%, #2d1f3d 40%, #1a2a3d 100%);
+    padding: 60px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,68,90,0.12) 0%, transparent 70%);
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #fff;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero h2 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #e8445a, #a87af5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 17px;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), #c240ff);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,68,90,0.4); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+  /* EMOTION FILTERS */
+  .filters-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 8px;
+  }
+
+  .filters-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 400;
+  }
+
+  .filter-btn:hover { border-color: var(--rose); color: var(--rose); }
+  .filter-btn.active { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+  .filter-btn span { font-size: 15px; }
+
+  /* SORT BAR */
+  .sort-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sort-bar .count-text {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .sort-bar .count-text strong { color: var(--text); }
+
+  .sort-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .sort-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .sort-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* STORIES GRID */
+  .stories-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 24px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .story-card {
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .story-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: transparent;
+  }
+
+  .story-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  @media (max-width: 768px) {
+    .story-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  }
+
+  .card-photo {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .featured .card-photo {
+    aspect-ratio: unset;
+    height: 100%;
+    min-height: 200px;
+  }
+
+  .card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .story-card:hover .card-photo img { transform: scale(1.05); }
+
+  .card-photo .no-photo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, #f0eefb, #fce8eb);
+  }
+
+  .emotion-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-views-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-body { padding: 20px; }
+
+  .card-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .author-info .name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .anon-badge {
+    font-size: 10px;
+    background: var(--indigo-light);
+    color: var(--indigo);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 400;
+  }
+
+  .author-info .date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .card-excerpt {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+
+  .action-btn:hover { background: var(--rose-light); color: var(--rose); }
+  .action-btn.liked { color: var(--rose); }
+  .action-btn.liked .heart { animation: heartbeat 0.35s ease; }
+
+  .action-btn .icon { font-size: 16px; }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+
+  .read-more {
+    font-size: 12px;
+    color: var(--indigo);
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* MODALS */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,20,0.75);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    z-index: 10;
+    transition: all 0.15s;
+  }
+
+  .modal-close:hover { background: var(--rose-light); color: var(--rose); border-color: var(--rose); }
+
+  /* STORY MODAL */
+  .story-modal-hero {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .story-modal-hero-placeholder {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .story-modal-body { padding: 28px; }
+
+  .story-modal-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .story-modal-meta { flex: 1; }
+  .story-modal-meta .name { font-size: 16px; font-weight: 500; }
+  .story-modal-meta .date { font-size: 13px; color: var(--muted); }
+  .story-modal-meta .views { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .story-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .story-modal-content {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #3a3a55;
+    margin-bottom: 28px;
+    white-space: pre-wrap;
+  }
+
+  .story-modal-actions {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .big-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .big-action-btn:hover { background: var(--rose-light); color: var(--rose); border-color: var(--rose); }
+  .big-action-btn.liked { background: var(--rose-light); color: var(--rose); border-color: var(--rose); }
+  .big-action-btn .icon { font-size: 20px; }
+
+  /* COMMENTS SECTION */
+  .comments-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .comment-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .comment-form textarea {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    resize: none;
+    height: 56px;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.15s;
+  }
+
+  .comment-form textarea:focus { outline: none; border-color: var(--rose); }
+
+  .comment-form button {
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    align-self: flex-end;
+  }
+
+  .comment-form button:hover { background: var(--rose-dark); }
+
+  .comments-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .comment {
+    display: flex;
+    gap: 10px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .comment .avatar { width: 32px; height: 32px; font-size: 12px; flex-shrink: 0; }
+
+  .comment-bubble {
+    background: var(--bg);
+    border-radius: 0 14px 14px 14px;
+    padding: 10px 14px;
+    flex: 1;
+  }
+
+  .comment-bubble .c-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .comment-bubble .c-text { font-size: 13px; color: #3a3a55; line-height: 1.55; }
+  .comment-bubble .c-time { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  /* WRITE MODAL */
+  .write-modal { max-width: 620px; }
+
+  .write-modal-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .write-modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .write-modal-header p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .write-form { padding: 24px 28px 28px; }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { outline: none; border-color: var(--rose); background: #fff; }
+
+  .form-group textarea { height: 160px; resize: vertical; line-height: 1.65; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .identity-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .identity-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .identity-btn.active { border-color: var(--rose); color: var(--rose); background: var(--rose-light); }
+
+  .photo-upload {
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .photo-upload:hover { border-color: var(--rose); background: var(--rose-light); }
+
+  .photo-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  .photo-upload .up-icon { font-size: 32px; margin-bottom: 8px; }
+  .photo-upload p { font-size: 13px; color: var(--muted); }
+  .photo-upload p strong { color: var(--rose); }
+
+  .photo-preview {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: none;
+    margin-top: 12px;
+  }
+
+  .emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .emotion-opt {
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .emotion-opt .e-icon { font-size: 20px; }
+  .emotion-opt.sel { border-color: var(--rose); color: var(--rose); background: var(--rose-light); }
+
+  .publish-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .publish-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,68,90,0.35); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a1a2e;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state .e-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state p { font-size: 16px; }
+
+  /* ONLINE INDICATOR */
+  .online-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #44d492;
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a2e;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header-stats { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .emotion-grid { grid-template-columns: repeat(3, 1fr); }
+    .sort-bar { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Scrollbar */
+  .modal::-webkit-scrollbar { width: 6px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">💜</div>
+      <div class="logo-text">
+        <h1>Voces Anónimas</h1>
+        <p>Aquí tu voz importa, aunque no tengas nombre</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge">
+        <span class="num" id="total-visits">0</span>
+        <span class="lbl"><span class="online-dot"></span>Visitas hoy</span>
+      </div>
+      <div class="stat-badge">
+        <span class="num" id="total-stories">0</span>
+        <span class="lbl">Historias</span>
+      </div>
+    </div>
+    <button class="btn-share" onclick="openWriteModal()">✍ Contar mi historia</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Aquí puedes contar lo que<br><em>no te atreves a decir</em></h2>
+  <p>Un lugar seguro, sin juicios. Comparte tus emociones, miedos, alegrías o secretos con quienes saben cómo escuchar.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="openWriteModal()">💜 Quiero compartir algo</button>
+    <button class="btn-secondary" onclick="scrollToStories()">📖 Leer historias</button>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <p class="filters-label">Filtrar por emoción</p>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')"><span>✨</span> Todas</button>
+    <button class="filter-btn" data-filter="tristeza" onclick="setFilter(this,'tristeza')"><span>😢</span> Tristeza</button>
+    <button class="filter-btn" data-filter="ansiedad" onclick="setFilter(this,'ansiedad')"><span>😰</span> Ansiedad</button>
+    <button class="filter-btn" data-filter="amor" onclick="setFilter(this,'amor')"><span>💕</span> Amor</button>
+    <button class="filter-btn" data-filter="soledad" onclick="setFilter(this,'soledad')"><span>🌙</span> Soledad</button>
+    <button class="filter-btn" data-filter="miedo" onclick="setFilter(this,'miedo')"><span>😨</span> Miedo</button>
+    <button class="filter-btn" data-filter="alegria" onclick="setFilter(this,'alegria')"><span>🌟</span> Alegría</button>
+    <button class="filter-btn" data-filter="enojo" onclick="setFilter(this,'enojo')"><span>🔥</span> Enojo</button>
+    <button class="filter-btn" data-filter="superacion" onclick="setFilter(this,'superacion')"><span>💪</span> Superación</button>
+    <button class="filter-btn" data-filter="confusión" onclick="setFilter(this,'confusión')"><span>🌀</span> Confusión</button>
+  </div>
+</div>
+
+<!-- SORT BAR -->
+<div class="sort-bar">
+  <p class="count-text"><strong id="visible-count">0</strong> historias compartidas</p>
+  <div class="sort-group">
+    <button class="sort-btn active" onclick="setSort(this,'recent')">Recientes</button>
+    <button class="sort-btn" onclick="setSort(this,'popular')">Más leídas</button>
+    <button class="sort-btn" onclick="setSort(this,'liked')">Más queridas</button>
+  </div>
+</div>
+
+<!-- STORIES GRID -->
+<div class="stories-grid" id="stories-grid"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Hecho con 💜 para quienes necesitan ser escuchados — <strong>Voces Anónimas</strong> — Un espacio seguro y sin juicios</p>
+</footer>
+
+<!-- WRITE MODAL -->
+<div class="modal-overlay" id="write-modal-overlay">
+  <div class="modal write-modal" id="write-modal">
+    <button class="modal-close" onclick="closeWriteModal()">✕</button>
+    <div class="write-modal-header">
+      <h2>Comparte tu historia</h2>
+      <p>Este es tu espacio seguro. Puedes ser anónimo si prefieres.</p>
+    </div>
+    <div class="write-form">
+      <!-- Identity -->
+      <div class="form-group">
+        <label>¿Cómo quieres aparecer?</label>
+        <div class="identity-toggle">
+          <button class="identity-btn active" id="id-named" onclick="setIdentity('named')">👤 Con mi nombre</button>
+          <button class="identity-btn" id="id-anon" onclick="setIdentity('anon')">🎭 Anónimo/a</button>
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="form-group" id="name-group">
+        <label>Tu nombre (o el que quieras usar)</label>
+        <input type="text" id="write-name" placeholder="Ej: María, Sofía, Un alma perdida..." maxlength="40">
+      </div>
+
+      <!-- Photo upload -->
+      <div class="form-group">
+        <label>Foto de portada (opcional)</label>
+        <div class="photo-upload" id="photo-upload-area">
+          <input type="file" accept="image/*" id="photo-file" onchange="previewPhoto(event)">
+          <div class="up-icon">🖼️</div>
+          <p>Arrastra una imagen o <strong>haz clic aquí</strong></p>
+          <p style="font-size:11px;margin-top:4px">JPG, PNG — máx 5MB</p>
+          <img id="photo-preview" class="photo-preview" alt="Preview">
+        </div>
+      </div>
+
+      <!-- Emotion -->
+      <div class="form-group">
+        <label>¿Qué emoción describe más lo que sientes?</label>
+        <div class="emotion-grid">
+          <button class="emotion-opt" onclick="selEmotion(this,'tristeza')"><span class="e-icon">😢</span>Tristeza</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'ansiedad')"><span class="e-icon">😰</span>Ansiedad</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'amor')"><span class="e-icon">💕</span>Amor</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'soledad')"><span class="e-icon">🌙</span>Soledad</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'miedo')"><span class="e-icon">😨</span>Miedo</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'alegria')"><span class="e-icon">🌟</span>Alegría</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'enojo')"><span class="e-icon">🔥</span>Enojo</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'superacion')"><span class="e-icon">💪</span>Superación</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'confusión')"><span class="e-icon">🌀</span>Confusión</button>
+          <button class="emotion-opt" onclick="selEmotion(this,'otro')"><span class="e-icon">💭</span>Otro</button>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="form-group">
+        <label>Título de tu historia</label>
+        <input type="text" id="write-title" placeholder="Dale un título a lo que sientes..." maxlength="80">
+      </div>
+
+      <!-- Content -->
+      <div class="form-group">
+        <label>Cuéntanos lo que sientes</label>
+        <textarea id="write-content" placeholder="Escribe con libertad. Nadie te juzga aquí. Puedes contarlo todo..."></textarea>
+      </div>
+
+      <button class="publish-btn" onclick="publishStory()">💜 Publicar mi historia</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY MODAL -->
+<div class="modal-overlay" id="story-modal-overlay">
+  <div class="modal" id="story-modal">
+    <button class="modal-close" onclick="closeStoryModal()">✕</button>
+    <div id="story-modal-inner"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================
+// DATA STORE (localStorage)
+// ============================
+const STORAGE_KEY = 'voces_anonimas_stories';
+const SEED_VERSION = 'v4_colegio';
+const VISITS_KEY = 'voces_anonimas_visits';
+const VISITS_TODAY_KEY = 'voces_anonimas_visits_today';
+const LIKED_KEY = 'voces_anonimas_liked';
+
+const EMOTION_META = {
+  tristeza:   { icon:'😢', label:'Tristeza',  bg:'#eef0fb', color:'#4a5fa8' },
+  ansiedad:   { icon:'😰', label:'Ansiedad',  bg:'#fdf3e7', color:'#d4964a' },
+  amor:       { icon:'💕', label:'Amor',      bg:'#fce8eb', color:'#e8445a' },
+  soledad:    { icon:'🌙', label:'Soledad',   bg:'#f0eefb', color:'#7a5fa8' },
+  miedo:      { icon:'😨', label:'Miedo',     bg:'#f0eefb', color:'#5a3aa0' },
+  alegria:    { icon:'🌟', label:'Alegría',   bg:'#fdf3e7', color:'#c47d14' },
+  enojo:      { icon:'🔥', label:'Enojo',     bg:'#fce8eb', color:'#c2304a' },
+  superacion: { icon:'💪', label:'Superación',bg:'#eaf3ec', color:'#3d7a4e' },
+  confusión:  { icon:'🌀', label:'Confusión', bg:'#eef0fb', color:'#3a5fa8' },
+  otro:       { icon:'💭', label:'Otro',      bg:'#f5f5f5', color:'#6b6b80' }
+};
+
+const AVATAR_COLORS = ['#e8445a','#7a5fa8','#4a5fa8','#5a8a6a','#d4964a','#c240ff','#4a8fa8'];
+
+function getStories() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; }
+}
+
+function saveStories(s) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+
+function getLiked() {
+  try { return JSON.parse(localStorage.getItem(LIKED_KEY)) || {}; } catch(e) { return {}; }
+}
+
+function saveLiked(l) { localStorage.setItem(LIKED_KEY, JSON.stringify(l)); }
+
+function getVisits() {
+  return parseInt(localStorage.getItem(VISITS_KEY) || '0');
+}
+
+function getTodayKey() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function incrementVisit() {
+  const total = getVisits() + 1;
+  localStorage.setItem(VISITS_KEY, total);
+  const today = getTodayKey();
+  const td = JSON.parse(localStorage.getItem(VISITS_TODAY_KEY) || '{}');
+  td[today] = (td[today] || 0) + 1;
+  localStorage.setItem(VISITS_TODAY_KEY, JSON.stringify(td));
+  return { total, today: td[today] };
+}
+
+function updateCounters() {
+  const stories = getStories();
+  const td = JSON.parse(localStorage.getItem(VISITS_TODAY_KEY) || '{}');
+  const today = td[getTodayKey()] || 0;
+  document.getElementById('total-visits').textContent = formatNum(today);
+  document.getElementById('total-stories').textContent = formatNum(stories.length);
+}
+
+function formatNum(n) {
+  if (n >= 1000) return (n/1000).toFixed(1) + 'k';
+  return n.toString();
+}
+
+// ============================
+// STATE
+// ============================
+let currentFilter = 'all';
+let currentSort = 'recent';
+let selectedEmotion = '';
+let identityMode = 'named';
+let photoDataUrl = '';
+
+// ============================
+// SAMPLE STORIES (seed data)
+// ============================
+const SEED = [
+  {
+    id: 'seed1',
+    author: 'Anónimo',
+    anon: true,
+    avatarBg: '#e8445a',
+    avatarInit: '🎭',
+    photoUrl: '',
+    emotion: 'tristeza',
+    title: 'Nadie en mi salón sabe que llego a casa a llorar todos los días',
+    content: `Tengo 15 años y en el colegio soy de esas personas que siempre están en un grupo, que se ríen en los recreos, que participan en clases. Pero cuando suena el timbre y me voy a casa, algo cambia.
+
+No sé cómo explicarlo. No es que me pase algo horrible. Es solo que me siento... vacía. Como si todo el día estuviera actuando y cuando llego a mi cuarto por fin me puedo quitar la máscara.
+
+Mi mamá me pregunta cómo me fue y le digo "bien". Mis amigas me mandan memes y yo les respondo con risas. Pero por dentro hay algo que duele y no sé ni cómo llamarlo.
+
+Nunca le he dicho esto a nadie porque siento que no me van a entender, que me van a decir que exagero o que es "cosa de la edad". Por eso lo escribo aquí. Porque necesitaba que alguien lo supiera, aunque sea de forma anónima.`,
+    date: '2026-06-05',
+    likes: 418,
+    comments: [
+      { author: 'Anónimo', avatarBg:'#7a5fa8', avatarInit:'A', text:'Tengo 16 y esto es exactamente lo que siento. Creí que era la única.', time:'Ayer' },
+      { author: 'Anónimo', avatarBg:'#4a5fa8', avatarInit:'A', text:'Esa máscara que describes... yo también la uso todos los días. Gracias por escribir esto.', time:'Hoy' }
+    ],
+    views: 2341
+  },
+  {
+    id: 'seed2',
+    author: 'Mateo S.',
+    anon: false,
+    avatarBg: '#4a5fa8',
+    avatarInit: 'MS',
+    photoUrl: '',
+    emotion: 'miedo',
+    title: 'Me da pánico hablar en clases y nadie sabe cuánto me cuesta',
+    content: `Cada vez que el profe dice "vamos a exponer" o "¿quién quiere pasar al frente?", siento que el corazón se me sale del pecho. Me sudan las manos, se me traba la voz, y aunque sepa perfectamente la materia, me quedo en blanco.
+
+Tengo 15 años y mis compañeros creen que soy "tímido nada más". Pero no es timidez. Es un miedo real que no puedo controlar. Una vez me tocó exponer y tartamudeé tanto que algunos se rieron. Desde ese día, intento desaparecer en las clases.
+
+Lo peor es que en casa soy completamente diferente. Hablo, cuento chistes, opino de todo. Pero en el colegio es como si algo me apagara por dentro.
+
+No sé si esto le pasa a más personas. Solo quería contarlo porque cargarlo solo se hace pesado.`,
+    date: '2026-06-05',
+    likes: 356,
+    comments: [
+      { author: 'Anónimo', avatarBg:'#5a8a6a', avatarInit:'A', text:'Mateo, me pasa exactamente lo mismo. Incluso lo del tartamudeo. No estás solo.', time:'Hoy' },
+      { author: 'Anónimo', avatarBg:'#d4964a', avatarInit:'A', text:'Yo tenía lo mismo a tu edad. Se llama ansiedad social. Busca ayuda, de verdad vale la pena.', time:'Ayer' }
+    ],
+    views: 1872
+  },
+  {
+    id: 'seed3',
+    author: 'Anónimo',
+    anon: true,
+    avatarBg: '#7a5fa8',
+    avatarInit: '🎭',
+    photoUrl: '',
+    emotion: 'soledad',
+    title: 'Mis "amigos" me ignoran cuando están con otros y ya no sé qué soy para ellos',
+    content: `Hay un grupo en mi colegio con el que llevo dos años. Vamos juntos al recreo, nos mandamos cosas por el chat, a veces estudiamos juntos. Yo los consideraba mis amigos de verdad.
+
+Pero últimamente me doy cuenta de algo: cuando llega alguien más "popular", me ignoran. Dejan de hablarme en medio de una conversación. Una vez me quedé parado al lado de ellos diez minutos y ninguno me dijo nada, como si fuera invisible.
+
+Tengo 15 años y no entiendo las reglas de todo esto. ¿Soy su amigo o soy solo alguien con quien están cuando no tienen a nadie mejor?
+
+En casa finjo que todo está bien porque no quiero que mi mamá se preocupe. Pero en el colegio hay días que me siento el más solo del mundo rodeado de gente.`,
+    date: '2026-06-06',
+    likes: 534,
+    comments: [
+      { author: 'Anónimo', avatarBg:'#e8445a', avatarInit:'A', text:'Eso no es amistad real. Mereces personas que te vean siempre, no solo cuando les conviene.', time:'Hoy' },
+      { author: 'Anónimo', avatarBg:'#c240ff', avatarInit:'A', text:'Viví esto en 9no. El año siguiente encontré amigos de verdad. No pierdas la esperanza.', time:'Hoy' },
+      { author: 'Anónimo', avatarBg:'#5a8a6a', avatarInit:'A', text:'Te entiendo tanto. Yo también paso por eso y duele más de lo que parece.', time:'Hoy' }
+    ],
+    views: 3104
+  },
+  {
+    id: 'seed4',
+    author: 'Anónimo',
+    anon: true,
+    avatarBg: '#d4964a',
+    avatarInit: '🎭',
+    photoUrl: '',
+    emotion: 'confusión',
+    title: 'No sé quién soy y eso me asusta más que cualquier examen',
+    content: `Tengo 15 años y se supone que debería saber qué quiero ser, qué me gusta, quién soy. Pero honestamente no tengo idea.
+
+Cambio todo el tiempo. Una semana me encanta el deporte, la siguiente no quiero salir de mi cuarto. Un mes quiero ser médico, al siguiente pienso que quizás me gusta la música. Mis gustos, mi forma de vestir, hasta la forma en que hablo cambia dependiendo de con quién esté.
+
+Mis papás dicen que "es la edad". Mis profes dicen que "ya se me pasará". Pero nadie me explica por qué se siente tan desorientador no saber quién eres.
+
+A veces me miro al espejo y pienso: ¿quién es esta persona? Y no tengo respuesta. No sé si eso es normal o si me pasa solo a mí. Pero necesitaba escribirlo porque guardarlo solo hace que se sienta más grande.`,
+    date: '2026-06-06',
+    likes: 291,
+    comments: [
+      { author: 'Anónimo', avatarBg:'#4a5fa8', avatarInit:'A', text:'Tengo 17 y sigo igual. Creo que está bien no saber todavía. Nadie lo dice pero es más común de lo que parece.', time:'Hoy' },
+      { author: 'Anónimo', avatarBg:'#7a5fa8', avatarInit:'A', text:'Esto que describes es completamente normal a los 15. No estás roto ni rota. Estás creciendo.', time:'Hoy' }
+    ],
+    views: 1658
+  }
+];
+
+function initSeed() {
+  const savedVersion = localStorage.getItem('voces_seed_version');
+  if (savedVersion !== SEED_VERSION) {
+    saveStories(SEED);
+    localStorage.setItem('voces_seed_version', SEED_VERSION);
+  }
+}
+
+// ============================
+// RENDER
+// ============================
+function renderStories() {
+  let stories = getStories();
+  const liked = getLiked();
+
+  if (currentFilter !== 'all') {
+    stories = stories.filter(s => s.emotion === currentFilter);
+  }
+
+  if (currentSort === 'recent') {
+    stories = stories.sort((a,b) => new Date(b.date) - new Date(a.date));
+  } else if (currentSort === 'popular') {
+    stories = stories.sort((a,b) => b.views - a.views);
+  } else if (currentSort === 'liked') {
+    stories = stories.sort((a,b) => b.likes - a.likes);
+  }
+
+  const grid = document.getElementById('stories-grid');
+  document.getElementById('visible-count').textContent = stories.length;
+
+  if (stories.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="e-icon">💭</div><p>No hay historias en esta categoría todavía.<br>¡Sé el primero en compartir!</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = stories.map((s, i) => {
+    const em = EMOTION_META[s.emotion] || EMOTION_META.otro;
+    const isLiked = !!liked[s.id];
+    const featured = '';
+    const photoSection = s.photoUrl
+      ? `<div class="card-photo"><img src="${s.photoUrl}" alt="Historia"><span class="emotion-tag" style="background:${em.bg};color:${em.color}">${em.icon} ${em.label}</span><span class="card-views-badge">👁 ${formatNum(s.views)}</span></div>`
+      : `<div class="card-photo" style="aspect-ratio:16/9"><div class="no-photo" style="background:linear-gradient(135deg,${em.bg},#faf8f5)">${em.icon}</div><span class="emotion-tag" style="background:${em.bg};color:${em.color}">${em.icon} ${em.label}</span><span class="card-views-badge">👁 ${formatNum(s.views)}</span></div>`;
+
+    return `
+    <div class="story-card ${featured}" onclick="openStory('${s.id}')">
+      ${photoSection}
+      <div class="card-body">
+        <div class="card-author">
+          <div class="avatar" style="background:${s.avatarBg}">
+            ${s.anon ? '🎭' : s.avatarInit}
+          </div>
+          <div class="author-info">
+            <span class="name">${s.author}${s.anon ? '<span class="anon-badge">Anónimo</span>' : ''}</span>
+            <span class="date">${formatDate(s.date)}</span>
+          </div>
+        </div>
+        <h3 class="card-title">${escHtml(s.title)}</h3>
+        <p class="card-excerpt">${escHtml(s.content)}</p>
+        <div class="card-footer">
+          <div class="card-actions" onclick="event.stopPropagation()">
+            <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${s.id}')">
+              <span class="icon heart">${isLiked ? '❤️' : '🤍'}</span>
+              <span id="likes-${s.id}">${formatNum(s.likes)}</span>
+            </button>
+            <button class="action-btn" onclick="openStory('${s.id}')">
+              <span class="icon">💬</span>
+              <span>${s.comments.length}</span>
+            </button>
+          </div>
+          <span class="read-more">Leer →</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatDate(d) {
+  const [y, m, day] = d.split('-').map(Number);
+  const dt = new Date(y, m - 1, day);
+  const now = new Date();
+  const diffMs = now - dt;
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffDays === 0) return 'Hoy';
+  if (diffDays === 1) return 'Ayer';
+
+  // After 2 days show exact date
+  const opts = { day:'numeric', month:'long', year:'numeric' };
+  return dt.toLocaleDateString('es-ES', opts);
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================
+// FILTER / SORT
+// ============================
+function setFilter(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = filter;
+  renderStories();
+}
+
+function setSort(btn, sort) {
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSort = sort;
+  renderStories();
+}
+
+function scrollToStories() {
+  document.getElementById('stories-grid').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ============================
+// LIKES
+// ============================
+function toggleLike(id) {
+  const liked = getLiked();
+  const stories = getStories();
+  const idx = stories.findIndex(s => s.id === id);
+  if (idx === -1) return;
+
+  if (liked[id]) {
+    delete liked[id];
+    stories[idx].likes = Math.max(0, stories[idx].likes - 1);
+  } else {
+    liked[id] = true;
+    stories[idx].likes++;
+    showToast('💜 Diste apoyo a esta historia');
+  }
+
+  saveLiked(liked);
+  saveStories(stories);
+
+  const btn = document.querySelector(`[onclick="toggleLike('${id}')"]`);
+  if (btn) {
+    btn.classList.toggle('liked', !!liked[id]);
+    btn.querySelector('.heart').textContent = liked[id] ? '❤️' : '🤍';
+    const likeCount = btn.querySelector(`#likes-${id}`);
+    if (likeCount) likeCount.textContent = formatNum(stories[idx].likes);
+  }
+
+  // If story modal is open, update it too
+  const bigBtn = document.getElementById('story-like-btn');
+  if (bigBtn && bigBtn.dataset.id === id) {
+    bigBtn.classList.toggle('liked', !!liked[id]);
+    bigBtn.querySelector('.icon').textContent = liked[id] ? '❤️' : '🤍';
+    bigBtn.querySelector('.like-count').textContent = formatNum(stories[idx].likes);
+  }
+}
+
+// ============================
+// STORY MODAL
+// ============================
+function openStory(id) {
+  const stories = getStories();
+  const s = stories.find(s => s.id === id);
+  if (!s) return;
+
+  // Increment views
+  const idx = stories.findIndex(s => s.id === id);
+  stories[idx].views++;
+  saveStories(stories);
+
+  const liked = getLiked();
+  const isLiked = !!liked[id];
+  const em = EMOTION_META[s.emotion] || EMOTION_META.otro;
+
+  const heroHtml = s.photoUrl
+    ? `<img src="${s.photoUrl}" class="story-modal-hero" alt="Portada">`
+    : `<div class="story-modal-hero-placeholder" style="background:linear-gradient(135deg,${em.bg},#f0eefb)">${em.icon}</div>`;
+
+  const commentsHtml = s.comments.length
+    ? s.comments.map(c => `
+      <div class="comment">
+        <div class="avatar" style="background:${c.avatarBg};width:32px;height:32px;font-size:12px">${c.avatarInit}</div>
+        <div class="comment-bubble">
+          <p class="c-name">${escHtml(c.author)}</p>
+          <p class="c-text">${escHtml(c.text)}</p>
+          <p class="c-time">${c.time}</p>
+        </div>
+      </div>`).join('')
+    : '<p style="color:var(--muted);font-size:14px">Sé el primero en dejar un mensaje de apoyo 💜</p>';
+
+  document.getElementById('story-modal-inner').innerHTML = `
+    ${heroHtml}
+    <div class="story-modal-body">
+      <div class="story-modal-author">
+        <div class="avatar" style="background:${s.avatarBg};width:46px;height:46px;font-size:16px">${s.anon ? '🎭' : s.avatarInit}</div>
+        <div class="story-modal-meta">
+          <p class="name">${escHtml(s.author)} ${s.anon ? '<span class="anon-badge">Anónimo</span>':''}</p>
+          <p class="date">${formatDate(s.date)}</p>
+          <p class="views">👁 ${formatNum(s.views)} personas han leído esto</p>
+        </div>
+        <span style="padding:6px 14px;border-radius:50px;font-size:12px;background:${em.bg};color:${em.color};font-weight:500">${em.icon} ${em.label}</span>
+      </div>
+
+      <h2 class="story-modal-title">${escHtml(s.title)}</h2>
+      <p class="story-modal-content">${escHtml(s.content)}</p>
+
+      <div class="story-modal-actions">
+        <button class="big-action-btn ${isLiked?'liked':''}" id="story-like-btn" data-id="${id}" onclick="toggleLike('${id}')">
+          <span class="icon">${isLiked?'❤️':'🤍'}</span>
+          <span class="like-count">${formatNum(s.likes)}</span> Apoyos
+        </button>
+        <button class="big-action-btn" onclick="copyLink('${id}')">
+          <span class="icon">🔗</span> Compartir
+        </button>
+      </div>
+
+      <div class="comments-section">
+        <h3>Mensajes de apoyo (${s.comments.length})</h3>
+        <div class="comment-form">
+          <textarea id="comment-input-${id}" placeholder="Escribe algo de apoyo..."></textarea>
+          <button onclick="postComment('${id}')">Enviar 💜</button>
+        </div>
+        <div class="comments-list" id="comments-list-${id}">
+          ${commentsHtml}
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('story-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeStoryModal() {
+  document.getElementById('story-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  renderStories();
+  updateCounters();
+}
+
+function postComment(id) {
+  const input = document.getElementById(`comment-input-${id}`);
+  const text = input.value.trim();
+  if (!text) { showToast('Escribe algo primero 😊'); return; }
+
+  const stories = getStories();
+  const idx = stories.findIndex(s => s.id === id);
+  if (idx === -1) return;
+
+  const colors = AVATAR_COLORS;
+  const bg = colors[Math.floor(Math.random() * colors.length)];
+  const newComment = {
+    author: 'Anónimo',
+    avatarBg: bg,
+    avatarInit: 'A',
+    text: text,
+    time: 'hace un momento'
+  };
+
+  stories[idx].comments.push(newComment);
+  saveStories(stories);
+  input.value = '';
+
+  const list = document.getElementById(`comments-list-${id}`);
+  const div = document.createElement('div');
+  div.className = 'comment';
+  div.innerHTML = `
+    <div class="avatar" style="background:${bg};width:32px;height:32px;font-size:12px">A</div>
+    <div class="comment-bubble">
+      <p class="c-name">Anónimo</p>
+      <p class="c-text">${escHtml(text)}</p>
+      <p class="c-time">hace un momento</p>
+    </div>`;
+  list.appendChild(div);
+
+  showToast('💬 Mensaje enviado con amor');
+}
+
+function copyLink(id) {
+  navigator.clipboard.writeText(window.location.href + '#' + id).catch(() => {});
+  showToast('🔗 Enlace copiado al portapapeles');
+}
+
+// ============================
+// WRITE MODAL
+// ============================
+function openWriteModal() {
+  document.getElementById('write-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWriteModal() {
+  document.getElementById('write-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function setIdentity(mode) {
+  identityMode = mode;
+  document.getElementById('id-named').classList.toggle('active', mode === 'named');
+  document.getElementById('id-anon').classList.toggle('active', mode === 'anon');
+  document.getElementById('name-group').style.display = mode === 'named' ? 'block' : 'none';
+}
+
+function selEmotion(btn, val) {
+  document.querySelectorAll('.emotion-opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selectedEmotion = val;
+}
+
+function previewPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    photoDataUrl = ev.target.result;
+    const img = document.getElementById('photo-preview');
+    img.src = photoDataUrl;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function publishStory() {
+  const name = identityMode === 'named' ? document.getElementById('write-name').value.trim() : 'Anónimo';
+  const title = document.getElementById('write-title').value.trim();
+  const content = document.getElementById('write-content').value.trim();
+
+  if (!title) { showToast('Por favor escribe un título 📝'); return; }
+  if (!content || content.length < 30) { showToast('Cuéntanos un poco más... (mínimo 30 caracteres) 💭'); return; }
+  if (!selectedEmotion) { showToast('Selecciona una emoción 💜'); return; }
+
+  const colors = AVATAR_COLORS;
+  const bg = colors[Math.floor(Math.random() * colors.length)];
+  const initials = name === 'Anónimo' ? '🎭' : name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  const story = {
+    id: 'story_' + Date.now(),
+    author: name || 'Anónimo',
+    anon: identityMode === 'anon',
+    avatarBg: bg,
+    avatarInit: initials,
+    photoUrl: photoDataUrl,
+    emotion: selectedEmotion,
+    title,
+    content,
+    date: new Date().toISOString().slice(0,10),
+    likes: 0,
+    comments: [],
+    views: 0
+  };
+
+  const stories = getStories();
+  stories.unshift(story);
+  saveStories(stories);
+  updateCounters();
+  renderStories();
+
+  // Reset form
+  document.getElementById('write-name').value = '';
+  document.getElementById('write-title').value = '';
+  document.getElementById('write-content').value = '';
+  document.getElementById('photo-preview').style.display = 'none';
+  document.getElementById('photo-file').value = '';
+  photoDataUrl = '';
+  selectedEmotion = '';
+  document.querySelectorAll('.emotion-opt').forEach(b => b.classList.remove('sel'));
+  setIdentity('named');
+
+  closeWriteModal();
+  showToast('💜 Tu historia ha sido publicada. Gracias por compartir.');
+  setTimeout(() => scrollToStories(), 400);
+}
+
+// ============================
+// TOAST
+// ============================
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ============================
+// CLOSE ON OVERLAY CLICK
+// ============================
+document.getElementById('write-modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeWriteModal();
+});
+document.getElementById('story-modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeStoryModal();
+});
+
+// ============================
+// INIT
+// ============================
+incrementVisit();
+initSeed();
+updateCounters();
+renderStories();
+</script>
+</body>
+</html>
